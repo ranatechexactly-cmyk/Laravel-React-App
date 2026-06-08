@@ -7,6 +7,7 @@ import Register from "./views/Auth/Register";
 import Login from "./views/Auth/Login";
 import ProtectedRoute from "./components/ProtectedRoute";
 import ImageUpload from "./views/Users/ImageUpload";
+import ForgotPassword from "./views/Auth/ForgotPassword";
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
 
         <Route path="/signup" element={<Register />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
       </Routes>
     </BrowserRouter>
   );

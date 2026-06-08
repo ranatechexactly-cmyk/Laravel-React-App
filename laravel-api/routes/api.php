@@ -9,6 +9,7 @@ use App\Http\Controllers\CsvManageController;
 /** Auth Management */
 Route::post('/login', [AuthManageController::class, 'login']);
 Route::post('/register', [AuthManageController::class, 'register']);
+Route::post('/forgot-password', [AuthManageController::class, 'forgotPassword']);
 
 Route::middleware('auth:sanctum')->group(function () {
     

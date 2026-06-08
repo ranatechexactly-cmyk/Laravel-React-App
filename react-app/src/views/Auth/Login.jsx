@@ -141,6 +141,10 @@ function Login() {
         </form>
 
         <p className="register-text">
+          Forgot your password?{" "}
+          <Link to="/forgot-password">Reset It</Link>
+        </p>
+        <p className="register-text">
           Don&apos;t have an account?{" "}
           <Link to="/signup">Create Account</Link>
         </p>
