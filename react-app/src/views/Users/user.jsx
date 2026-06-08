@@ -5,6 +5,7 @@ import { toast } from "react-toastify";
 import api from "../../services/api";
 import "./css/User.css";
 import { useNavigate } from "react-router-dom";
+import HandleLogout from "../../components/HandleLogout";
 
 const getProfileImageUrl = (user) => {
   const imagePath = user.profile_image_url || user.profile_image || user.image;
@@ -123,6 +124,11 @@ function User() {
 
   return (
     <div className="page">
+      <nav className="navbar">
+        <div className="navbar-logo">Laravel React App</div>
+        <HandleLogout />
+      </nav>
+
       {/* Hero Section */}
       <div className="hero">
         <div className="hero-top">

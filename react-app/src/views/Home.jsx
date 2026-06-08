@@ -1,18 +1,8 @@
 import { Link } from "react-router-dom";
-import api from "../services/api";
+import HandleLogout from "../components/HandleLogout";
 import "./Home.css";
 
 function Home() {
-  const token = localStorage.getItem("token");
-
-  const handleLogout = () => {
-    api.get("/logout").then(() => {
-      window.location.href = "/login";
-      localStorage.removeItem("token");
-    }).catch((error) => {
-      console.error(error);
-    });
-  };
 
   return (
     <div className="home-page">
@@ -23,23 +13,7 @@ function Home() {
         Laravel React App
       </div>
 
-      <div className="navbar-links">
-        {token ? (
-          <Link className="nav-link" onClick={handleLogout}>
-              Logout
-          </Link>
-        ) : (
-          <>
-            <Link to="/login" className="nav-link">
-              Login
-            </Link>
-
-            <Link to="/signup" className="signup-btn">
-              Sign Up
-            </Link>
-          </>
-        )}
-      </div>
+      <HandleLogout />
     </nav>
 
       {/* Hero Section */}
