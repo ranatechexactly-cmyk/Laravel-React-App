@@ -4,6 +4,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserManageController;
 use App\Http\Controllers\AuthManageController;
+use App\Http\Controllers\CsvManageController;
 
 /** Auth Management */
 Route::post('/login', [AuthManageController::class, 'login']);
@@ -23,4 +24,10 @@ Route::middleware('auth:sanctum')->group(function () {
 
     /** User Profile Image Add */
     Route::post('/users/{id}/profile-image', [UserManageController::class, 'updateProfileImage']);
+
+    /** Admin */
+    Route::get('/is-admin', [UserManageController::class, 'isAdmin']);
+
+    /** CSV Management */
+    Route::get('/export-csv', [CsvManageController::class, 'export']);
 });

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use App\Models\User;
 use Illuminate\Support\Facades\Log;
@@ -12,14 +13,15 @@ class UserManageController extends Controller
     
     public function index()
     {
-        $user = auth()->user();
-        
-        if ($user->role == 'admin') {
-            $user = User::all();
+        $authUser = Auth::user();
+
+        if ($authUser && $authUser->role === 'admin') {
+            $users = User::all();
+        } else {
+            $users = User::where('id', $authUser?->id)->get();
         }
-            
-        $user = User::where('id', $user->id)->get();
-        return response()->json($user);
+
+        return response()->json($users);
     }
 
     public function store(Request $request)
@@ -81,5 +83,17 @@ class UserManageController extends Controller
                 'message' => 'No profile image uploaded'
             ], 400);
         }
+    }
+
+    public function isAdmin()
+    {
+        $user = Auth::user();
+        $is_admin = false;
+
+        if ($user->role === 'admin') {
+            $is_admin = true;
+        }
+
+        return response()->json(['is_admin' => $is_admin]);
     }
 }

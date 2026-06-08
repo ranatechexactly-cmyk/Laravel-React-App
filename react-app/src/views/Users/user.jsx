@@ -6,6 +6,7 @@ import api from "../../services/api";
 import "./css/User.css";
 import { useNavigate } from "react-router-dom";
 import HandleLogout from "../../components/HandleLogout";
+import CsvButtonShow from "../../components/CsvButtonShow";
 
 const getProfileImageUrl = (user) => {
   const imagePath = user.profile_image_url || user.profile_image || user.image;
@@ -147,6 +148,8 @@ function User() {
             <Link to="/users/add" className="primary-btn">
               + Add User
             </Link>
+
+            <CsvButtonShow />
           </div>
         </div>
       </div>
