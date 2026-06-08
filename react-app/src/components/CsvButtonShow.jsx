@@ -17,14 +17,18 @@ export default function CsvButtonShow() {
 
     const exportCsv = async () => {
         try {
-            const response = await api.get("/users/csv");
-            const blob = new Blob([response.data], { type: "text/csv" });
+            const response = await api.get("/export-csv", {
+                responseType: "blob",
+            });
+            const blob = new Blob([response.data], { type: "text/csv;charset=utf-8" });
             const url = URL.createObjectURL(blob);
             const link = document.createElement("a");
             link.href = url;
             link.download = "users.csv";
+            document.body.appendChild(link);
             link.click();
-            URL.revokeObjectURL(url);
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 0);
         } catch (error) {
             console.error(error);
         }
@@ -42,7 +46,7 @@ export default function CsvButtonShow() {
             className="csv-download-btn"
             onClick={exportCsv}
         >
-            ⬇️ Download CSV
+            Download CSV
         </button>
     );
 }
